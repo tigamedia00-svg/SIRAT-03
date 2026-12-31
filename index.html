@@ -1,0 +1,390 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b25">
+<title>SIRAT 03 | Sistem Informasi RT</title>
+
+<style>
+:root {
+  --green: #123c32;
+  --green2: #1d5948;
+  --gold: #d9b66f;
+  --bg: #f4f6f3;
+  --white: #ffffff;
+  --text: #24352f;
+  --muted: #78877f;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+header {
+  background: var(--green);
+  color: white;
+  padding: 18px 6%;
+}
+
+.header-content {
+  max-width: 1100px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  width: 46px;
+  height: 46px;
+  border: 2px solid var(--gold);
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  font-weight: bold;
+  font-size: 20px;
+}
+
+.brand h1 {
+  font-size: 20px;
+  letter-spacing: 1px;
+}
+
+.brand p {
+  font-size: 11px;
+  margin-top: 4px;
+  color: #c9d9d0;
+}
+
+.admin-btn {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: white;
+  padding: 10px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.hero {
+  background: linear-gradient(135deg, #123c32, #286b54);
+  color: white;
+  padding: 55px 6%;
+}
+
+.hero-content {
+  max-width: 1100px;
+  margin: auto;
+}
+
+.hero small {
+  color: var(--gold);
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+
+.hero h2 {
+  font-size: clamp(28px, 5vw, 42px);
+  margin: 18px 0;
+  line-height: 1.2;
+}
+
+.hero p {
+  color: #d6e5dd;
+  line-height: 1.7;
+  max-width: 600px;
+}
+
+main {
+  max-width: 1100px;
+  margin: 35px auto;
+  padding: 0 18px;
+}
+
+.section-title {
+  font-size: 21px;
+  margin-bottom: 18px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.card {
+  background: white;
+  padding: 22px;
+  border-radius: 13px;
+  border: 1px solid #e8ece8;
+  box-shadow: 0 3px 12px #102b2508;
+}
+
+.card-icon {
+  font-size: 25px;
+  margin-bottom: 15px;
+}
+
+.card h3 {
+  font-size: 15px;
+  margin-bottom: 12px;
+}
+
+.card strong {
+  font-size: 20px;
+  color: var(--green2);
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.content-section {
+  margin-top: 38px;
+}
+
+.panel {
+  background: white;
+  padding: 22px;
+  border-radius: 13px;
+  border: 1px solid #e8ece8;
+}
+
+.empty {
+  text-align: center;
+  padding: 25px 10px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+footer {
+  margin-top: 55px;
+  background: var(--green);
+  color: white;
+  padding: 28px 18px;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #0009;
+  z-index: 10;
+  padding: 20px;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-box {
+  width: 100%;
+  max-width: 380px;
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+}
+
+.modal-box h2 {
+  margin-bottom: 18px;
+}
+
+.modal-box input {
+  width: 100%;
+  padding: 13px;
+  margin: 8px 0;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.modal-box button {
+  width: 100%;
+  padding: 13px;
+  background: var(--green);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  margin-top: 12px;
+}
+
+.close {
+  float: right;
+  cursor: pointer;
+  font-size: 22px;
+}
+
+@media(max-width:650px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    padding: 40px 22px;
+  }
+
+  .brand h1 {
+    font-size: 17px;
+  }
+
+  .admin-btn {
+    padding: 9px;
+    font-size: 12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-content">
+    <div class="brand">
+      <div class="logo">03</div>
+      <div>
+        <h1>SIRAT 03</h1>
+        <p>Sistem Informasi RT 03 RW 08</p>
+      </div>
+    </div>
+
+    <button class="admin-btn" onclick="openLogin()">
+      Login Ketua RT
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <small>SELAMAT DATANG</small>
+    <h2>Informasi RT Lebih<br>Terbuka dan Terpercaya.</h2>
+    <p>
+      Portal informasi dan transparansi lingkungan
+      RT 03 RW 08 Meteseh. Satu tempat untuk
+      mendapatkan informasi kas, kegiatan,
+      dan pengumuman lingkungan.
+    </p>
+  </div>
+</section>
+
+<main>
+
+  <h2 class="section-title">Transparansi Keuangan</h2>
+
+  <div class="cards">
+
+    <div class="card">
+      <div class="card-icon">💰</div>
+      <h3>Saldo Kas RT</h3>
+      <strong>Belum tersedia</strong>
+      <p>Informasi saldo kas lingkungan</p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">📥</div>
+      <h3>Total Pemasukan</h3>
+      <strong>Belum tersedia</strong>
+      <p>Rekap pemasukan kas RT</p>
+    </div>
+
+    <div class="card">
+      <div class="card-icon">📤</div>
+      <h3>Total Pengeluaran</h3>
+      <strong>Belum tersedia</strong>
+      <p>Rekap pengeluaran kas RT</p>
+    </div>
+
+  </div>
+
+  <section class="content-section">
+    <h2 class="section-title">Riwayat Keuangan</h2>
+    <div class="panel">
+      <div class="empty">
+        📋<br>
+        Data transaksi belum tersedia.<br>
+        Informasi akan ditampilkan setelah
+        sistem terhubung dengan database.
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2 class="section-title">Pengumuman RT</h2>
+    <div class="panel">
+      <div class="empty">
+        📢<br>
+        Belum ada pengumuman terbaru.
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <h2 class="section-title">Kegiatan Lingkungan</h2>
+    <div class="panel">
+      <div class="empty">
+        🏘️<br>
+        Informasi kegiatan RT akan ditampilkan di sini.
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <strong>SIRAT 03</strong><br>
+  Sistem Informasi RT 03 RW 08 Meteseh<br>
+  © 2026 | Dikembangkan untuk pelayanan warga.
+</footer>
+
+<div class="modal" id="loginModal">
+  <div class="modal-box">
+    <span class="close" onclick="closeLogin()">×</span>
+    <h2>Login Ketua RT</h2>
+    <p style="font-size:13px;color:#78877f">
+      Akses khusus pengelola sistem.
+    </p>
+    <input type="email" placeholder="Email Ketua RT">
+    <input type="password" placeholder="Password">
+    <button onclick="alert('Login akan diaktifkan setelah integrasi Supabase.')">
+      Masuk
+    </button>
+  </div>
+</div>
+
+<script>
+function openLogin() {
+  document.getElementById("loginModal").style.display = "flex";
+}
+
+function closeLogin() {
+  document.getElementById("loginModal").style.display = "none";
+}
+
+window.onclick = function(event) {
+  const modal = document.getElementById("loginModal");
+  if (event.target === modal) {
+    closeLogin();
+  }
+}
+</script>
+
+</body>
+</html>
