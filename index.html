@@ -435,6 +435,7 @@ async function muatKeuangan() {
 
   } catch (error) {
     console.error("Gagal memuat keuangan:", error);
+alert(error.message);
 
     saldo.textContent = "Gagal dimuat";
     pemasukan.textContent = "Gagal dimuat";
