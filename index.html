@@ -386,6 +386,63 @@ window.onclick = function(event) {
   }
 }
 </script>
+<script>
+const SUPABASE_URL = "https://nvhtfdfhybbskubdkcj.supabase.co";
 
+// Masukkan Publishable Key Supabase Anda di sini
+const SUPABASE_KEY = "sb_publishable_R9KL46EgF8H4lDLC-L7bUA_ls8w0xoY";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+function rupiah(nilai) {
+  return new Intl.NumberFormat("id-ID", {
+    style: "currency",
+    currency: "IDR",
+    maximumFractionDigits: 0
+  }).format(nilai || 0);
+}
+
+async function muatKeuangan() {
+  const saldo = document.getElementById("saldoKas");
+  const pemasukan = document.getElementById("totalPemasukan");
+  const pengeluaran = document.getElementById("totalPengeluaran");
+
+  try {
+    const { data, error } = await db.rpc(
+      "get_public_finance_summary"
+    );
+
+    if (error) throw error;
+
+    const rows = data || [];
+
+    const totalMasuk = rows.reduce((jumlah, baris) => {
+      return jumlah +
+        Number(baris.cash_income || 0) +
+        Number(baris.dues_income || 0);
+    }, 0);
+
+    const totalKeluar = rows.reduce((jumlah, baris) => {
+      return jumlah + Number(baris.cash_expense || 0);
+    }, 0);
+
+    saldo.textContent = rupiah(totalMasuk - totalKeluar);
+    pemasukan.textContent = rupiah(totalMasuk);
+    pengeluaran.textContent = rupiah(totalKeluar);
+
+  } catch (error) {
+    console.error("Gagal memuat keuangan:", error);
+
+    saldo.textContent = "Gagal dimuat";
+    pemasukan.textContent = "Gagal dimuat";
+    pengeluaran.textContent = "Gagal dimuat";
+  }
+}
+
+muatKeuangan();
+               </script>
 </body>
 </html>
