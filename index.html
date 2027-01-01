@@ -445,5 +445,36 @@ alert(error.message);
 
 muatKeuangan();
                </script>
+  <script>
+async function loginKetuaRT() {
+  const kolom = document.querySelectorAll("#loginModal input");
+  const email = kolom[0].value.trim();
+  const password = kolom[1].value;
+
+  if (!email || !password) {
+    alert("Isi email dan password terlebih dahulu.");
+    return;
+  }
+
+  try {
+    const { data, error } = await db.auth.signInWithPassword({
+      email: email,
+      password: password
+    });
+
+    if (error) throw error;
+
+    alert("Login berhasil: " + data.user.email);
+    closeLogin();
+
+  } catch (error) {
+    alert("Login gagal: " + error.message);
+  }
+}
+
+document.querySelector(
+  "#loginModal .modal-box button"
+).onclick = loginKetuaRT;
+  </script>
 </body>
 </html>
