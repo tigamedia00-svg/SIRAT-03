@@ -476,5 +476,34 @@ document.querySelector(
   "#loginModal .modal-box button"
 ).onclick = loginKetuaRT;
   </script>
+  <script>
+db.auth.onAuthStateChange(async (event, session) => {
+  if (event === "PASSWORD_RECOVERY" && session) {
+    const passwordBaru = prompt(
+      "Masukkan password baru Ketua RT (minimal 6 karakter):"
+    );
+
+    if (!passwordBaru) {
+      alert("Penggantian password dibatalkan.");
+      return;
+    }
+
+    if (passwordBaru.length < 6) {
+      alert("Password minimal 6 karakter. Silakan buka ulang tautan reset.");
+      return;
+    }
+
+    const { error } = await db.auth.updateUser({
+      password: passwordBaru
+    });
+
+    if (error) {
+      alert("Gagal mengganti password: " + error.message);
+    } else {
+      alert("Password berhasil diperbarui. Silakan login kembali.");
+    }
+  }
+});
+            </script>
 </body>
 </html>
