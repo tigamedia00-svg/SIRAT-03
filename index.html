@@ -550,29 +550,23 @@ function tampilkanDashboard(session) {
     dashboard.style.overflowY = "auto";
   }
 }
-
 async function cekAksesKetua(session) {
   if (!session) {
     tampilkanDashboard(null);
     return;
   }
 
-  const { data, error } = await db
-    .from("profiles")
-    .select("role, is_active")
-    .eq("id", session.user.id)
-    .maybeSingle();
+  const { data, error } = await db.rpc("is_rt_admin");
 
-  if (error || !data || data.role !== "ketua" || data.is_active !== true) {
+  if (error || data !== true) {
     tampilkanDashboard(null);
     await db.auth.signOut();
-    alert("Akses ditolak. Hanya Ketua RT aktif yang dapat masuk.");
+    alert("Akses ditolak. Akun bukan Ketua RT aktif.");
     return;
   }
 
   tampilkanDashboard(session);
 }
-
 db.auth.onAuthStateChange((event, session) => {
   setTimeout(() => cekAksesKetua(session), 0);
 });
