@@ -505,5 +505,105 @@ db.auth.onAuthStateChange(async (event, session) => {
   }
 });
             </script>
+  <section id="adminDashboard" style="display:none; padding:20px; background:#f3f4f6; color:#222; min-height:100vh;">
+  <h2>Dashboard Ketua RT</h2>
+  <p>Selamat datang, Ketua RT 03.</p>
+
+  <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px;">
+
+    <button onclick="alert('Fitur Data Warga segera dibuat')" style="padding:20px;">
+      Data Warga
+    </button>
+
+    <button onclick="alert('Fitur Data Keluarga segera dibuat')" style="padding:20px;">
+      Data Keluarga
+    </button>
+
+    <button onclick="alert('Fitur Keuangan segera dibuat')" style="padding:20px;">
+      Keuangan RT
+    </button>
+
+    <button onclick="alert('Fitur Pengumuman segera dibuat')" style="padding:20px;">
+      Pengumuman
+    </button>
+
+    <button onclick="alert('Fitur Kegiatan segera dibuat')" style="padding:20px;">
+      Kegiatan RT
+    </button>
+
+  </div>
+
+  <button onclick="logoutKetuaRT()" style="margin-top:25px; padding:12px 20px;">
+    Logout
+  </button>
+  </section>
+  <script>
+<script>
+function tampilkanDashboard(session) {
+  const dashboard = document.getElementById("adminDashboard");
+  dashboard.style.display = session ? "block" : "none";
+
+  if (session) {
+    dashboard.style.position = "fixed";
+    dashboard.style.inset = "0";
+    dashboard.style.zIndex = "99999";
+    dashboard.style.overflowY = "auto";
+  }
+}
+
+async function cekAksesKetua(session) {
+  if (!session) {
+    tampilkanDashboard(null);
+    return;
+  }
+
+  const { data, error } = await db
+    .from("profiles")
+    .select("role, is_active")
+    .eq("id", session.user.id)
+    .maybeSingle();
+
+  if (error || !data || data.role !== "ketua" || data.is_active !== true) {
+    tampilkanDashboard(null);
+    await db.auth.signOut();
+    alert("Akses ditolak. Hanya Ketua RT aktif yang dapat masuk.");
+    return;
+  }
+
+  tampilkanDashboard(session);
+}
+
+db.auth.onAuthStateChange((event, session) => {
+  setTimeout(() => cekAksesKetua(session), 0);
+});
+
+db.auth.getSession().then(({ data }) => {
+  cekAksesKetua(data.session);
+});
+
+async function logoutKetuaRT() {
+  const { error } = await db.auth.signOut();
+
+  if (error) {
+    alert("Logout gagal: " + error.message);
+    return;
+  }
+
+  tampilkanDashboard(null);
+  location.reload();
+}
+</script> {
+  const { error } = await db.auth.signOut();
+
+  if (error) {
+    alert("Logout gagal: " + error.message);
+    return;
+  }
+
+  tampilkanDashboard(null);
+  alert("Anda berhasil logout.");
+  location.reload();
+}
+  </script>
 </body>
 </html>
