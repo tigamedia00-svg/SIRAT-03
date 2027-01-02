@@ -466,6 +466,7 @@ async function loginKetuaRT() {
 
     alert("Login berhasil: " + data.user.email);
     closeLogin();
+    await cekAksesKetua(data.session);
 
   } catch (error) {
     alert("Login gagal: " + error.message);
