@@ -592,18 +592,6 @@ async function logoutKetuaRT() {
   tampilkanDashboard(null);
   location.reload();
 }
-</script> {
-  const { error } = await db.auth.signOut();
-
-  if (error) {
-    alert("Logout gagal: " + error.message);
-    return;
-  }
-
-  tampilkanDashboard(null);
-  alert("Anda berhasil logout.");
-  location.reload();
-}
-  </script>
+</script>
 </body>
 </html>
